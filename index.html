@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en" data-scrapbook-source="" data-scrapbook-create="20260616012821418" data-scrapbook-adoptedstylesheet-0=":host { z-index: var(--w3m-z-index); display: block; backface-visibility: hidden; position: fixed; inset: 0px; pointer-events: none; opacity: 0; background-color: var(--wui-cover); transition: opacity 0.2s var(--wui-ease-out-power-2); will-change: opacity; }
+
+:host(.open) { opacity: 1; }
+
+:host(.appkit-modal) { position: relative; pointer-events: unset; background: none; width: 100%; opacity: 1; }
+
+wui-card { max-width: var(--w3m-modal-width); width: 100%; position: relative; animation-name: ; animation-duration: ; animation-timing-function: ; animation-delay: ; animation-iteration-count: ; animation-direction: ; animation-play-state: ; animation-fill-mode: backwards; outline: none; transition: border-radius var(--wui-duration-lg) var(--wui-ease-out-power-1),
+      background-color var(--wui-duration-lg) var(--wui-ease-out-power-1); will-change: border-radius, background-color; }
+
+:host(.appkit-modal) wui-card { max-width: 400px; }
+
+wui-card[shake=&quot;true&quot;] { animation: zoom-in 0.2s var(--wui-ease-out-power-2),
+      w3m-shake 0.5s var(--wui-ease-out-power-2); }
+
+wui-flex { overflow: hidden auto; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+
+@media (max-height: 700px) and (min-width: 431px) {
+  wui-flex { align-items: flex-start; }
+  wui-card { margin: var(--wui-spacing-xxl) 0px; }
+}
+
+@media (max-width: 430px) {
+  wui-flex { align-items: flex-end; }
+  wui-card { max-width: 100%; border-bottom-left-radius: var(--local-border-bottom-mobile-radius); border-bottom-right-radius: var(--local-border-bottom-mobile-radius); border-bottom: medium; animation: slide-in 0.2s var(--wui-ease-out-power-2); }
+  wui-card[shake=&quot;true&quot;] { animation: slide-in 0.2s var(--wui-ease-out-power-2),
+        w3m-shake 0.5s var(--wui-ease-out-power-2); }
+}
+
+@keyframes zoom-in {
+  0% { transform: scale(0.95) translateY(0px); }
+  100% { transform: scale(1) translateY(0px); }
+}
+
+@keyframes slide-in {
+  0% { transform: scale(1) translateY(50px); }
+  100% { transform: scale(1) translateY(0px); }
+}
+
+@keyframes w3m-shake {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1) rotate(-1deg); }
+  40% { transform: scale(1) rotate(1.5deg); }
+  60% { transform: scale(1) rotate(-1.5deg); }
+  80% { transform: scale(1) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes w3m-view-height {
+  0% { height: var(--prev-height); }
+  100% { height: var(--new-height); }
+}">
+
+<head>
+  <style type="text/css">
+    :root {
+      --toastify-color-light: #fff;
+      --toastify-color-dark: #121212;
+      --toastify-color-info: #3498db;
+      --toastify-color-success: #07bc0c;
+      --toastify-color-warning: #f1c40f;
+      --toastify-color-error: hsl(6, 78%, 57%);
+      --toastify-color-transparent: rgba(255, 255, 255, .7);
+      --toastify-icon-color-info: var(--toastify-color-info);
+      --toastify-icon-color-success: var(--toastify-color-success);
+      --toastify-icon-color-warning: var(--toastify-color-warning);
+      --toastify-icon-color-error: var(--toastify-color-error);
+      --toastify-container-width: fit-content;
+      --toastify-toast-width: 320px;
+      --toastify-toast-offset: 16px;
+      --toastify-toast-top: max(var(--toastify-toast-offset), env(safe-area-inset-top));
+      --toastify-toast-right: max(var(--toastify-toast-offset), env(safe-area-inset-right));
+      --toastify-toast-left: max(var(--toastify-toast-offset), env(safe-area-inset-left));
+      --toastify-toast-bottom: max(var(--toastify-toast-offset), env(safe-area-inset-bottom));
+      --toastify-toast-background: #fff;
+      --toastify-toast-padding: 14px;
+      --toastify-toast-min-height: 64px;
+      --toastify-toast-max-height: 800px;
+      --toastify-toast-bd-radius: 6px;
+      --toastify-toast-shadow: 0px 4px 12px rgba(0, 0, 0, .1);
+      --toastify-font-family: sans-serif;
+      --toastify-z-index: 9999;
+      --toastify-text-color-light: #757575;
+      --toastify-text-color-dark: #fff;
+      --toastify-text-color-info: #fff;
+      --toastify-text-color-success: #fff;
+      --toastify-text-color-warning: #fff;
+      --toastify-text-color-error: #fff;
+      --toastify-spinner-color: #616161;
+      --toastify-spinner-color-empty-area: #e0e0e0;
+      --toastify-color-progress-light: linear-gradient(to right, #4cd964, #5ac8fa, #007aff, #34aadc, #5856d6, #ff2d55);
+      --toastify-color-progress-dark: #bb86fc;
+      --toastify-color-progress-info: var(--toastify-color-info);
+      --toastify-color-progress-success: var(--toastify-color-success);
+      --toastify-color-progress-warning: var(--toastify-color-warning);
+      --toastify-color-progress-error: var(--toastify-color-error);
+      --toastify-color-progress-bgo: .2
+    }
+
+    .Toastify__toast-container {
+      z-index: var(--toastify-z-index);
+      -webkit-transform: translate3d(0, 0, var(--toastify-z-index));
+      position: fixed;
+      width: var(--toastify-container-width);
+      box-sizing: border-box;
+      color: #fff;
+      display: flex;
+      flex-direction: column
+    }
+
+    .Toastify__toast-container--top-left {
+      top: var(--toastify-toast-top);
+      left: var(--toastify-toast-left)
+    }
+
+    .Toastify__toast-container--top-center {
+      top: var(--toastify-toast-top);
+      left: 50%;
+      transform: translate(-50%);
+      align-items: center
+    }
+
+    .Toastify__toast-container--top-right {
+      top: var(--toastify-toast-top);
+      right: var(--toastify-toast-right);
+      align-items: end
+    }
+
+    .Toastify__toast-container--bottom-left {
+      bottom: var(--toastify-toast-bottom);
+      left: var(--toastify-toast-left)
+    }
+
+    .Toastify__toast-container--bottom-center {
+      bottom: var(--toastify-toast-bottom);
+      left: 50%;
+      transform: translate(-50%);
+      align-items: center
+    }
+
+    .Toastify__toast-container--bottom-right {
+      bottom: var(--toastify-toast-bottom);
+      right: var(--toastify-toast-right);
+      align-items: end
+    }
+
+    .Toastify__toast {
+      --y: 0;
+      position: relative;
+      touch-action: none;
+      width: var(--toastify-toast-width);
+      min-height: var(--toastify-toast-min-height);
+      box-sizing: border-box;
+      margin-bottom: 1rem;
+      padding: var(--toastify-toast-padding);
+      border-radius: var(--toastify-toast-bd-radius);
+      box-shadow: var(--toastify-toast-shadow);
+      max-height: var(--toastify-toast-max-height);
+      font-family: var(--toastify-font-family);
+      z-index: 0;
+      display: flex;
+      flex: 1 auto;
+      align-items: center;
+      word-break: break-word
+    }
+
+    @media only screen and (max-width: 480px) {
+      .Toastify__toast-container {
+        width: 100vw;
+        left: env(safe-area-inset-left);
+        margin: 0
+      }
+
+      .Toastify__toast-container--top-left,
+      .Toastify__toast-container--top-center,
+      .Toastify__toast-container--top-right {
+        top: env(safe-area-inset-top);
+        transform: translate(0)
+      }
+
+      .Toastify__toast-container--bottom-left,
+      .Toastify__toast-container--bottom-center,
+      .Toastify__toast-container--bottom-right {
+        bottom: env(safe-area-inset-bottom);
+        transform: translate(0)
+      }
+
+      .Toastify__toast-container--rtl {
+        right: env(safe-area-inset-right);
+        left: initial
+      }
+
+      .Toastify__toast {
+        --toastify-toast-width: 100%;
+        margin-bottom: 0;
+        border-radius: 0
+      }
+    }
+
+    .Toastify__toast-container[data-stacked=true] {
+      width: var(--toastify-toast-width)
+    }
+
+    .Toastify__toast--stacked {
+      position: absolute;
+      width: 100%;
+      transform: translate3d(0, var(--y), 0) scale(var(--s));
+      transition: transform .3s
+    }
+
+    .Toastify__toast--stacked[data-collapsed] .Toastify__toast-body,
+    .Toastify__toast--stacked[data-collapsed] .Toastify__close-button {
+      transition: opacity .1s
+    }
+
+    .Toastify__toast--stacked[data-collapsed=false] {
+      overflow: visible
+    }
+
+    .Toastify__toast--stacked[data-collapsed=true]:not(:last-child)>* {
+      opacity: 0
+    }
+
+    .Toastify__toast--stacked:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: calc(var(--g) * 1px);
+      bottom: 100%
+    }
+
+    .Toastify__toast--stacked[data-pos=top] {
+      top: 0
+    }
+
+    .Toastify__toast--stacked[data-pos=bot] {
+      bottom: 0
+    }
+
+    .Toastify__toast--stacked[data-pos=bot].Toastify__toast--stacked:before {
+      transform-origin: top
+    }
+
+    .Toastify__toast--stacked[data-pos=top].Toastify__toast--stacked:before {
+      transform-origin: bottom
+    }
+
+    .Toastify__toast--stacked:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      transform: scaleY(3);
+      z-index: -1
+    }
+
+    .Toastify__toast--rtl {
+      direction: rtl
+    }
+
+    .Toastify__toast--close-on-click {
+      cursor: pointer
+    }
+
+    .Toastify__toast-icon {
+      margin-inline-end: 10px;
+      width: 22px;
+      flex-shrink: 0;
+      display: flex
+    }
+
+    .Toastify--animate {
+      animation-fill-mode: both;
+      animation-duration: .5s
+    }
+
+    .Toastify--animate-icon {
+      animation-fill-mode: both;
+      animation-duration: .3s
+    }
+
+    .Toastify__toast-theme--dark {
+      background: var(--toastify-color-dark);
+      color: var(--toastify-text-color-dark)
+    }
+
+    .Toastify__toast-theme--light,
+    .Toastify__toast-theme--colored.Toastify__toast--default {
+      background: var(--toastify-color-light);
+      color: var(--toastify-text-color-light)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--info {
+      color: var(--toastify-text-color-info);
+      background: var(--toastify-color-info)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--success {
+      color: var(--toastify-text-color-success);
+      background: var(--toastify-color-success)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--warning {
+      color: var(--toastify-text-color-warning);
+      background: var(--toastify-color-warning)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--error {
+      color: var(--toastify-text-color-error);
+      background: var(--toastify-color-error)
+    }
+
+    .Toastify__progress-bar-theme--light {
+      background: var(--toastify-color-progress-light)
+    }
+
+    .Toastify__progress-bar-theme--dark {
+      background: var(--toastify-color-progress-dark)
+    }
+
+    .Toastify__progress-bar--info {
+      background: var(--toastify-color-progress-info)
+    }
+
+    .Toastify__progress-bar--success {
+      background: var(--toastify-color-progress-success)
+    }
+
+    .Toastify__progress-bar--warning {
+      background: var(--toastify-color-progress-warning)
+    }
+
+    .Toastify__progress-bar--error {
+      background: var(--toastify-color-progress-error)
+    }
+
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--info,
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--success,
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--warning,
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--error {
+      background: var(--toastify-color-transparent)
+    }
+
+    .Toastify__close-button {
+      color: #fff;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: transparent;
+      outline: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      opacity: .7;
+      transition: .3s ease;
+      z-index: 1
+    }
+
+    .Toastify__toast--rtl .Toastify__close-button {
+      left: 6px;
+      right: unset
+    }
+
+    .Toastify__close-button--light {
+      color: #000;
+      opacity: .3
+    }
+
+    .Toastify__close-button>svg {
+      fill: currentColor;
+      height: 16px;
+      width: 14px
+    }
+
+    .Toastify__close-button:hover,
+    .Toastify__close-button:focus {
+      opacity: 1
+    }
+
+    @keyframes Toastify__trackProgress {
+      0% {
+        transform: scaleX(1)
+      }
+
+      to {
+        transform: scaleX(0)
+      }
+    }
+
+    .Toastify__progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: .7;
+      transform-origin: left
+    }
+
+    .Toastify__progress-bar--animated {
+      animation: Toastify__trackProgress linear 1 forwards
+    }
+
+    .Toastify__progress-bar--controlled {
+      transition: transform .2s
+    }
+
+    .Toastify__progress-bar--rtl {
+      right: 0;
+      left: initial;
+      transform-origin: right;
+      border-bottom-left-radius: initial
+    }
+
+    .Toastify__progress-bar--wrp {
+      position: absolute;
+      overflow: hidden;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      border-bottom-left-radius: var(--toastify-toast-bd-radius);
+      border-bottom-right-radius: var(--toastify-toast-bd-radius)
+    }
+
+    .Toastify__progress-bar--wrp[data-hidden=true] {
+      opacity: 0
+    }
+
+    .Toastify__progress-bar--bg {
+      opacity: var(--toastify-color-progress-bgo);
+      width: 100%;
+      height: 100%
+    }
+
+    .Toastify__spinner {
+      width: 20px;
+      height: 20px;
+      box-sizing: border-box;
+      border: 2px solid;
+      border-radius: 100%;
+      border-color: var(--toastify-spinner-color-empty-area);
+      border-right-color: var(--toastify-spinner-color);
+      animation: Toastify__spin .65s linear infinite
+    }
+
+    @keyframes Toastify__bounceInRight {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(3000px, 0, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(-25px, 0, 0)
+      }
+
+      75% {
+        transform: translate3d(10px, 0, 0)
+      }
+
+      90% {
+        transform: translate3d(-5px, 0, 0)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    @keyframes Toastify__bounceOutRight {
+      20% {
+        opacity: 1;
+        transform: translate3d(-20px, var(--y), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(2000px, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__bounceInLeft {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(-3000px, 0, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(25px, 0, 0)
+      }
+
+      75% {
+        transform: translate3d(-10px, 0, 0)
+      }
+
+      90% {
+        transform: translate3d(5px, 0, 0)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    @keyframes Toastify__bounceOutLeft {
+      20% {
+        opacity: 1;
+        transform: translate3d(20px, var(--y), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(-2000px, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__bounceInUp {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 3000px, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(0, -20px, 0)
+      }
+
+      75% {
+        transform: translate3d(0, 10px, 0)
+      }
+
+      90% {
+        transform: translate3d(0, -5px, 0)
+      }
+
+      to {
+        transform: translateZ(0)
+      }
+    }
+
+    @keyframes Toastify__bounceOutUp {
+      20% {
+        transform: translate3d(0, calc(var(--y) - 10px), 0)
+      }
+
+      40%,
+      45% {
+        opacity: 1;
+        transform: translate3d(0, calc(var(--y) + 20px), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(0, -2000px, 0)
+      }
+    }
+
+    @keyframes Toastify__bounceInDown {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -3000px, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(0, 25px, 0)
+      }
+
+      75% {
+        transform: translate3d(0, -10px, 0)
+      }
+
+      90% {
+        transform: translate3d(0, 5px, 0)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    @keyframes Toastify__bounceOutDown {
+      20% {
+        transform: translate3d(0, calc(var(--y) - 10px), 0)
+      }
+
+      40%,
+      45% {
+        opacity: 1;
+        transform: translate3d(0, calc(var(--y) + 20px), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(0, 2000px, 0)
+      }
+    }
+
+    .Toastify__bounce-enter--top-left,
+    .Toastify__bounce-enter--bottom-left {
+      animation-name: Toastify__bounceInLeft
+    }
+
+    .Toastify__bounce-enter--top-right,
+    .Toastify__bounce-enter--bottom-right {
+      animation-name: Toastify__bounceInRight
+    }
+
+    .Toastify__bounce-enter--top-center {
+      animation-name: Toastify__bounceInDown
+    }
+
+    .Toastify__bounce-enter--bottom-center {
+      animation-name: Toastify__bounceInUp
+    }
+
+    .Toastify__bounce-exit--top-left,
+    .Toastify__bounce-exit--bottom-left {
+      animation-name: Toastify__bounceOutLeft
+    }
+
+    .Toastify__bounce-exit--top-right,
+    .Toastify__bounce-exit--bottom-right {
+      animation-name: Toastify__bounceOutRight
+    }
+
+    .Toastify__bounce-exit--top-center {
+      animation-name: Toastify__bounceOutUp
+    }
+
+    .Toastify__bounce-exit--bottom-center {
+      animation-name: Toastify__bounceOutDown
+    }
+
+    @keyframes Toastify__zoomIn {
+      0% {
+        opacity: 0;
+        transform: scale3d(.3, .3, .3)
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    @keyframes Toastify__zoomOut {
+      0% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0;
+        transform: translate3d(0, var(--y), 0) scale3d(.3, .3, .3)
+      }
+
+      to {
+        opacity: 0
+      }
+    }
+
+    .Toastify__zoom-enter {
+      animation-name: Toastify__zoomIn
+    }
+
+    .Toastify__zoom-exit {
+      animation-name: Toastify__zoomOut
+    }
+
+    @keyframes Toastify__flipIn {
+      0% {
+        transform: perspective(400px) rotateX(90deg);
+        animation-timing-function: ease-in;
+        opacity: 0
+      }
+
+      40% {
+        transform: perspective(400px) rotateX(-20deg);
+        animation-timing-function: ease-in
+      }
+
+      60% {
+        transform: perspective(400px) rotateX(10deg);
+        opacity: 1
+      }
+
+      80% {
+        transform: perspective(400px) rotateX(-5deg)
+      }
+
+      to {
+        transform: perspective(400px)
+      }
+    }
+
+    @keyframes Toastify__flipOut {
+      0% {
+        transform: translate3d(0, var(--y), 0) perspective(400px)
+      }
+
+      30% {
+        transform: translate3d(0, var(--y), 0) perspective(400px) rotateX(-20deg);
+        opacity: 1
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0) perspective(400px) rotateX(90deg);
+        opacity: 0
+      }
+    }
+
+    .Toastify__flip-enter {
+      animation-name: Toastify__flipIn
+    }
+
+    .Toastify__flip-exit {
+      animation-name: Toastify__flipOut
+    }
+
+    @keyframes Toastify__slideInRight {
+      0% {
+        transform: translate3d(110%, 0, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideInLeft {
+      0% {
+        transform: translate3d(-110%, 0, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideInUp {
+      0% {
+        transform: translate3d(0, 110%, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideInDown {
+      0% {
+        transform: translate3d(0, -110%, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutRight {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(110%, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutLeft {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(-110%, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutDown {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(0, 500px, 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutUp {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(0, -500px, 0)
+      }
+    }
+
+    .Toastify__slide-enter--top-left,
+    .Toastify__slide-enter--bottom-left {
+      animation-name: Toastify__slideInLeft
+    }
+
+    .Toastify__slide-enter--top-right,
+    .Toastify__slide-enter--bottom-right {
+      animation-name: Toastify__slideInRight
+    }
+
+    .Toastify__slide-enter--top-center {
+      animation-name: Toastify__slideInDown
+    }
+
+    .Toastify__slide-enter--bottom-center {
+      animation-name: Toastify__slideInUp
+    }
+
+    .Toastify__slide-exit--top-left,
+    .Toastify__slide-exit--bottom-left {
+      animation-name: Toastify__slideOutLeft;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    .Toastify__slide-exit--top-right,
+    .Toastify__slide-exit--bottom-right {
+      animation-name: Toastify__slideOutRight;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    .Toastify__slide-exit--top-center {
+      animation-name: Toastify__slideOutUp;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    .Toastify__slide-exit--bottom-center {
+      animation-name: Toastify__slideOutDown;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    @keyframes Toastify__spin {
+      0% {
+        transform: rotate(0)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+  </style>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+  <link rel="apple-touch-icon" href="https://meyfi.io/logo-icon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <title>MeyFi</title>
+  <!-- Google tag (gtag.js) -->
+
+
+
+
+  <link rel="stylesheet" href="index-BW92oss5.css">
+  <style>
+    @import url("css2.css");
+
+    @keyframes w3m-shake {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      20% {
+        transform: scale(1) rotate(-1deg);
+      }
+
+      40% {
+        transform: scale(1) rotate(1.5deg);
+      }
+
+      60% {
+        transform: scale(1) rotate(-1.5deg);
+      }
+
+      80% {
+        transform: scale(1) rotate(1deg);
+      }
+
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes w3m-iframe-fade-out {
+      0% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes w3m-iframe-zoom-in {
+      0% {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes w3m-iframe-zoom-in-mobile {
+      0% {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    :root {
+      --w3m-modal-width: 360px;
+      --w3m-color-mix-strength: 0%;
+      --w3m-font-family: Inter, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+      ;
+      --w3m-font-size-master: 10px;
+      --w3m-border-radius-master: 4px;
+      --w3m-z-index: 999;
+
+      --wui-font-family: var(--w3m-font-family);
+
+      --wui-font-size-mini: calc(var(--w3m-font-size-master) * 0.8);
+      --wui-font-size-micro: var(--w3m-font-size-master);
+      --wui-font-size-tiny: calc(var(--w3m-font-size-master) * 1.2);
+      --wui-font-size-small: calc(var(--w3m-font-size-master) * 1.4);
+      --wui-font-size-paragraph: calc(var(--w3m-font-size-master) * 1.6);
+      --wui-font-size-medium: calc(var(--w3m-font-size-master) * 1.8);
+      --wui-font-size-large: calc(var(--w3m-font-size-master) * 2);
+      --wui-font-size-title-6: calc(var(--w3m-font-size-master) * 2.2);
+      --wui-font-size-medium-title: calc(var(--w3m-font-size-master) * 2.4);
+      --wui-font-size-2xl: calc(var(--w3m-font-size-master) * 4);
+
+      --wui-border-radius-5xs: var(--w3m-border-radius-master);
+      --wui-border-radius-4xs: calc(var(--w3m-border-radius-master) * 1.5);
+      --wui-border-radius-3xs: calc(var(--w3m-border-radius-master) * 2);
+      --wui-border-radius-xxs: calc(var(--w3m-border-radius-master) * 3);
+      --wui-border-radius-xs: calc(var(--w3m-border-radius-master) * 4);
+      --wui-border-radius-s: calc(var(--w3m-border-radius-master) * 5);
+      --wui-border-radius-m: calc(var(--w3m-border-radius-master) * 7);
+      --wui-border-radius-l: calc(var(--w3m-border-radius-master) * 9);
+      --wui-border-radius-3xl: calc(var(--w3m-border-radius-master) * 20);
+
+      --wui-font-weight-light: 400;
+      --wui-font-weight-regular: 500;
+      --wui-font-weight-medium: 600;
+      --wui-font-weight-bold: 700;
+
+      --wui-letter-spacing-2xl: -1.6px;
+      --wui-letter-spacing-medium-title: -0.96px;
+      --wui-letter-spacing-title-6: -0.88px;
+      --wui-letter-spacing-large: -0.8px;
+      --wui-letter-spacing-medium: -0.72px;
+      --wui-letter-spacing-paragraph: -0.64px;
+      --wui-letter-spacing-small: -0.56px;
+      --wui-letter-spacing-tiny: -0.48px;
+      --wui-letter-spacing-micro: -0.2px;
+      --wui-letter-spacing-mini: -0.16px;
+
+      --wui-spacing-0: 0px;
+      --wui-spacing-4xs: 2px;
+      --wui-spacing-3xs: 4px;
+      --wui-spacing-xxs: 6px;
+      --wui-spacing-2xs: 7px;
+      --wui-spacing-xs: 8px;
+      --wui-spacing-1xs: 10px;
+      --wui-spacing-s: 12px;
+      --wui-spacing-m: 14px;
+      --wui-spacing-l: 16px;
+      --wui-spacing-2l: 18px;
+      --wui-spacing-xl: 20px;
+      --wui-spacing-xxl: 24px;
+      --wui-spacing-2xl: 32px;
+      --wui-spacing-3xl: 40px;
+      --wui-spacing-4xl: 90px;
+      --wui-spacing-5xl: 95px;
+
+      --wui-icon-box-size-xxs: 14px;
+      --wui-icon-box-size-xs: 20px;
+      --wui-icon-box-size-sm: 24px;
+      --wui-icon-box-size-md: 32px;
+      --wui-icon-box-size-mdl: 36px;
+      --wui-icon-box-size-lg: 40px;
+      --wui-icon-box-size-2lg: 48px;
+      --wui-icon-box-size-xl: 64px;
+
+      --wui-icon-size-inherit: inherit;
+      --wui-icon-size-xxs: 10px;
+      --wui-icon-size-xs: 12px;
+      --wui-icon-size-sm: 14px;
+      --wui-icon-size-md: 16px;
+      --wui-icon-size-mdl: 18px;
+      --wui-icon-size-lg: 20px;
+      --wui-icon-size-xl: 24px;
+      --wui-icon-size-xxl: 28px;
+
+      --wui-wallet-image-size-inherit: inherit;
+      --wui-wallet-image-size-sm: 40px;
+      --wui-wallet-image-size-md: 56px;
+      --wui-wallet-image-size-lg: 80px;
+
+      --wui-visual-size-size-inherit: inherit;
+      --wui-visual-size-sm: 40px;
+      --wui-visual-size-md: 55px;
+      --wui-visual-size-lg: 80px;
+
+      --wui-box-size-md: 100px;
+      --wui-box-size-lg: 120px;
+
+      --wui-ease-out-power-2: cubic-bezier(0, 0, 0.22, 1);
+      --wui-ease-out-power-1: cubic-bezier(0, 0, 0.55, 1);
+
+      --wui-ease-in-power-3: cubic-bezier(0.66, 0, 1, 1);
+      --wui-ease-in-power-2: cubic-bezier(0.45, 0, 1, 1);
+      --wui-ease-in-power-1: cubic-bezier(0.3, 0, 1, 1);
+
+      --wui-ease-inout-power-1: cubic-bezier(0.45, 0, 0.55, 1);
+
+      --wui-duration-lg: 200ms;
+      --wui-duration-md: 125ms;
+      --wui-duration-sm: 75ms;
+
+      --wui-path-network-sm: path('M15.4 2.1a5.21 5.21 0 0 1 5.2 0l11.61 6.7a5.21 5.21 0 0 1 2.61 4.52v13.4c0 1.87-1 3.59-2.6 4.52l-11.61 6.7c-1.62.93-3.6.93-5.22 0l-11.6-6.7a5.21 5.21 0 0 1-2.61-4.51v-13.4c0-1.87 1-3.6 2.6-4.52L15.4 2.1Z'
+        );
+
+      --wui-path-network-md: path('M43.4605 10.7248L28.0485 1.61089C25.5438 0.129705 22.4562 0.129705 19.9515 1.61088L4.53951 10.7248C2.03626 12.2051 0.5 14.9365 0.5 17.886V36.1139C0.5 39.0635 2.03626 41.7949 4.53951 43.2752L19.9515 52.3891C22.4562 53.8703 25.5438 53.8703 28.0485 52.3891L43.4605 43.2752C45.9637 41.7949 47.5 39.0635 47.5 36.114V17.8861C47.5 14.9365 45.9637 12.2051 43.4605 10.7248Z'
+        );
+
+      --wui-path-network-lg: path('M78.3244 18.926L50.1808 2.45078C45.7376 -0.150261 40.2624 -0.150262 35.8192 2.45078L7.6756 18.926C3.23322 21.5266 0.5 26.3301 0.5 31.5248V64.4752C0.5 69.6699 3.23322 74.4734 7.6756 77.074L35.8192 93.5492C40.2624 96.1503 45.7376 96.1503 50.1808 93.5492L78.3244 77.074C82.7668 74.4734 85.5 69.6699 85.5 64.4752V31.5248C85.5 26.3301 82.7668 21.5266 78.3244 18.926Z'
+        );
+
+      --wui-width-network-sm: 36px;
+      --wui-width-network-md: 48px;
+      --wui-width-network-lg: 86px;
+
+      --wui-height-network-sm: 40px;
+      --wui-height-network-md: 54px;
+      --wui-height-network-lg: 96px;
+
+      --wui-icon-size-network-xs: 12px;
+      --wui-icon-size-network-sm: 16px;
+      --wui-icon-size-network-md: 24px;
+      --wui-icon-size-network-lg: 42px;
+
+      --wui-color-inherit: inherit;
+
+      --wui-color-inverse-100: #fff;
+      --wui-color-inverse-000: #000;
+
+      --wui-cover: rgba(20, 20, 20, 0.8);
+
+      --wui-color-modal-bg: var(--wui-color-modal-bg-base);
+
+      --wui-color-accent-100: var(--wui-color-accent-base-100);
+      --wui-color-accent-090: var(--wui-color-accent-base-090);
+      --wui-color-accent-080: var(--wui-color-accent-base-080);
+
+      --wui-color-success-100: var(--wui-color-success-base-100);
+      --wui-color-success-125: var(--wui-color-success-base-125);
+
+      --wui-color-warning-100: var(--wui-color-warning-base-100);
+
+      --wui-color-error-100: var(--wui-color-error-base-100);
+      --wui-color-error-125: var(--wui-color-error-base-125);
+
+      --wui-color-blue-100: var(--wui-color-blue-base-100);
+      --wui-color-blue-90: var(--wui-color-blue-base-90);
+
+      --wui-icon-box-bg-error-100: var(--wui-icon-box-bg-error-base-100);
+      --wui-icon-box-bg-blue-100: var(--wui-icon-box-bg-blue-base-100);
+      --wui-icon-box-bg-success-100: var(--wui-icon-box-bg-success-base-100);
+      --wui-icon-box-bg-inverse-100: var(--wui-icon-box-bg-inverse-base-100);
+
+      --wui-all-wallets-bg-100: var(--wui-all-wallets-bg-100);
+
+      --wui-avatar-border: var(--wui-avatar-border-base);
+
+      --wui-thumbnail-border: var(--wui-thumbnail-border-base);
+
+      --wui-wallet-button-bg: var(--wui-wallet-button-bg-base);
+
+      --wui-box-shadow-blue: var(--wui-color-accent-glass-020);
+    }
+
+    @supports (background: color-mix(in srgb, white 50%, black)) {
+      :root {
+        --wui-color-modal-bg: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-modal-bg-base));
+
+        --wui-box-shadow-blue: color-mix(in srgb, var(--wui-color-accent-100) 20%, transparent);
+
+        --wui-color-accent-100: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 100%,
+            transparent);
+        --wui-color-accent-090: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 90%,
+            transparent);
+        --wui-color-accent-080: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 80%,
+            transparent);
+        --wui-color-accent-glass-090: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 90%,
+            transparent);
+        --wui-color-accent-glass-080: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 80%,
+            transparent);
+        --wui-color-accent-glass-020: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 20%,
+            transparent);
+        --wui-color-accent-glass-015: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 15%,
+            transparent);
+        --wui-color-accent-glass-010: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 10%,
+            transparent);
+        --wui-color-accent-glass-005: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 5%,
+            transparent);
+        --wui-color-accent-002: color-mix(in srgb,
+            var(--wui-color-accent-base-100) 2%,
+            transparent);
+
+        --wui-color-fg-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-100));
+        --wui-color-fg-125: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-125));
+        --wui-color-fg-150: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-150));
+        --wui-color-fg-175: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-175));
+        --wui-color-fg-200: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-200));
+        --wui-color-fg-225: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-225));
+        --wui-color-fg-250: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-250));
+        --wui-color-fg-275: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-275));
+        --wui-color-fg-300: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-300));
+        --wui-color-fg-325: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-325));
+        --wui-color-fg-350: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-350));
+
+        --wui-color-bg-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-100));
+        --wui-color-bg-125: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-125));
+        --wui-color-bg-150: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-150));
+        --wui-color-bg-175: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-175));
+        --wui-color-bg-200: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-200));
+        --wui-color-bg-225: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-225));
+        --wui-color-bg-250: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-250));
+        --wui-color-bg-275: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-275));
+        --wui-color-bg-300: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-300));
+        --wui-color-bg-325: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-325));
+        --wui-color-bg-350: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-350));
+
+        --wui-color-success-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-success-base-100));
+        --wui-color-success-125: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-success-base-125));
+
+        --wui-color-warning-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-warning-base-100));
+
+        --wui-color-error-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-error-base-100));
+        --wui-color-blue-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-blue-base-100));
+        --wui-color-blue-90: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-blue-base-90));
+        --wui-color-error-125: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-error-base-125));
+
+        --wui-icon-box-bg-error-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-error-base-100));
+        --wui-icon-box-bg-accent-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-blue-base-100));
+        --wui-icon-box-bg-success-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-success-base-100));
+        --wui-icon-box-bg-inverse-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-inverse-base-100));
+
+        --wui-all-wallets-bg-100: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-all-wallets-bg-100));
+
+        --wui-avatar-border: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-avatar-border-base));
+
+        --wui-thumbnail-border: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-thumbnail-border-base));
+
+        --wui-wallet-button-bg: color-mix(in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-wallet-button-bg-base));
+      }
+    }
+  </style>
+  <style>
+    :root {
+      --w3m-color-mix: #000;
+      --w3m-accent: hsla(231, 100%, 70%, 1);
+      --w3m-default: #000;
+
+      --wui-color-modal-bg-base: #fff;
+      --wui-color-accent-base-100: var(--w3m-accent);
+
+      --wui-color-blueberry-100: hsla(231, 100%, 70%, 1);
+      --wui-color-blueberry-090: hsla(231, 97%, 72%, 1);
+      --wui-color-blueberry-080: hsla(231, 92%, 74%, 1);
+
+      --wui-color-fg-100: #141414;
+      --wui-color-fg-125: #2d3131;
+      --wui-color-fg-150: #474d4d;
+      --wui-color-fg-175: #636d6d;
+      --wui-color-fg-200: #798686;
+      --wui-color-fg-225: #828f8f;
+      --wui-color-fg-250: #8b9797;
+      --wui-color-fg-275: #95a0a0;
+      --wui-color-fg-300: #9ea9a9;
+      --wui-color-fg-325: #9a9a9a;
+      --wui-color-fg-350: #d0d0d0;
+
+      --wui-color-bg-100: #ffffff;
+      --wui-color-bg-125: #f5fafa;
+      --wui-color-bg-150: #f3f8f8;
+      --wui-color-bg-175: #eef4f4;
+      --wui-color-bg-200: #eaf1f1;
+      --wui-color-bg-225: #e5eded;
+      --wui-color-bg-250: #e1e9e9;
+      --wui-color-bg-275: #dce7e7;
+      --wui-color-bg-300: #d8e3e3;
+      --wui-color-bg-325: #f3f3f3;
+      --wui-color-bg-350: #202020;
+
+      --wui-color-success-base-100: #26b562;
+      --wui-color-success-base-125: #30a46b;
+
+      --wui-color-warning-base-100: #f3a13f;
+
+      --wui-color-error-base-100: #f05142;
+      --wui-color-error-base-125: #df4a34;
+
+      --wui-color-blue-base-100: rgba(102, 125, 255, 1);
+      --wui-color-blue-base-90: rgba(102, 125, 255, 0.9);
+
+      --wui-color-success-glass-001: rgba(38, 181, 98, 0.01);
+      --wui-color-success-glass-002: rgba(38, 181, 98, 0.02);
+      --wui-color-success-glass-005: rgba(38, 181, 98, 0.05);
+      --wui-color-success-glass-010: rgba(38, 181, 98, 0.1);
+      --wui-color-success-glass-015: rgba(38, 181, 98, 0.15);
+      --wui-color-success-glass-020: rgba(38, 181, 98, 0.2);
+      --wui-color-success-glass-025: rgba(38, 181, 98, 0.25);
+      --wui-color-success-glass-030: rgba(38, 181, 98, 0.3);
+      --wui-color-success-glass-060: rgba(38, 181, 98, 0.6);
+      --wui-color-success-glass-080: rgba(38, 181, 98, 0.8);
+
+      --wui-color-success-glass-reown-020: rgba(48, 164, 107, 0.2);
+
+      --wui-color-warning-glass-reown-020: rgba(243, 161, 63, 0.2);
+
+      --wui-color-error-glass-001: rgba(240, 81, 66, 0.01);
+      --wui-color-error-glass-002: rgba(240, 81, 66, 0.02);
+      --wui-color-error-glass-005: rgba(240, 81, 66, 0.05);
+      --wui-color-error-glass-010: rgba(240, 81, 66, 0.1);
+      --wui-color-error-glass-015: rgba(240, 81, 66, 0.15);
+      --wui-color-error-glass-020: rgba(240, 81, 66, 0.2);
+      --wui-color-error-glass-025: rgba(240, 81, 66, 0.25);
+      --wui-color-error-glass-030: rgba(240, 81, 66, 0.3);
+      --wui-color-error-glass-060: rgba(240, 81, 66, 0.6);
+      --wui-color-error-glass-080: rgba(240, 81, 66, 0.8);
+
+      --wui-color-error-glass-reown-020: rgba(223, 74, 52, 0.2);
+
+      --wui-icon-box-bg-error-base-100: #f4dfdd;
+      --wui-icon-box-bg-blue-base-100: #d9ecfb;
+      --wui-icon-box-bg-success-base-100: #daf0e4;
+      --wui-icon-box-bg-inverse-base-100: #dcecfc;
+
+      --wui-all-wallets-bg-100: #e8f1fa;
+
+      --wui-avatar-border-base: #f3f4f4;
+
+      --wui-thumbnail-border-base: #eaefef;
+
+      --wui-wallet-button-bg-base: var(--wui-color-bg-125);
+
+      --wui-color-gray-glass-001: rgba(0, 0, 0, 0.01);
+      --wui-color-gray-glass-002: rgba(0, 0, 0, 0.02);
+      --wui-color-gray-glass-005: rgba(0, 0, 0, 0.05);
+      --wui-color-gray-glass-010: rgba(0, 0, 0, 0.1);
+      --wui-color-gray-glass-015: rgba(0, 0, 0, 0.15);
+      --wui-color-gray-glass-020: rgba(0, 0, 0, 0.2);
+      --wui-color-gray-glass-025: rgba(0, 0, 0, 0.25);
+      --wui-color-gray-glass-030: rgba(0, 0, 0, 0.3);
+      --wui-color-gray-glass-060: rgba(0, 0, 0, 0.6);
+      --wui-color-gray-glass-080: rgba(0, 0, 0, 0.8);
+      --wui-color-gray-glass-090: rgba(0, 0, 0, 0.9);
+
+      --wui-color-dark-glass-100: rgba(233, 233, 233, 1);
+
+      --w3m-card-embedded-shadow-color: rgb(224 225 233 / 25%);
+    }
+  </style>
+  <style media="enabled">
+    :root {
+      --w3m-color-mix: #fff;
+      --w3m-accent: hsla(230, 100%, 67%, 1);
+      --w3m-default: #fff;
+
+      --wui-color-modal-bg-base: #121313;
+      --wui-color-accent-base-100: var(--w3m-accent);
+
+      --wui-color-blueberry-100: hsla(230, 100%, 67%, 1);
+      --wui-color-blueberry-090: hsla(231, 76%, 61%, 1);
+      --wui-color-blueberry-080: hsla(230, 59%, 55%, 1);
+      --wui-color-blueberry-050: hsla(231, 100%, 70%, 0.1);
+
+      --wui-color-fg-100: #e4e7e7;
+      --wui-color-fg-125: #d0d5d5;
+      --wui-color-fg-150: #a8b1b1;
+      --wui-color-fg-175: #a8b0b0;
+      --wui-color-fg-200: #949e9e;
+      --wui-color-fg-225: #868f8f;
+      --wui-color-fg-250: #788080;
+      --wui-color-fg-275: #788181;
+      --wui-color-fg-300: #6e7777;
+      --wui-color-fg-325: #9a9a9a;
+      --wui-color-fg-350: #363636;
+
+      --wui-color-bg-100: #141414;
+      --wui-color-bg-125: #191a1a;
+      --wui-color-bg-150: #1e1f1f;
+      --wui-color-bg-175: #222525;
+      --wui-color-bg-200: #272a2a;
+      --wui-color-bg-225: #2c3030;
+      --wui-color-bg-250: #313535;
+      --wui-color-bg-275: #363b3b;
+      --wui-color-bg-300: #3b4040;
+      --wui-color-bg-325: #252525;
+      --wui-color-bg-350: #ffffff;
+
+      --wui-color-success-base-100: #26d962;
+      --wui-color-success-base-125: #30a46b;
+
+      --wui-color-warning-base-100: #f3a13f;
+
+      --wui-color-error-base-100: #f25a67;
+      --wui-color-error-base-125: #df4a34;
+
+      --wui-color-blue-base-100: rgba(102, 125, 255, 1);
+      --wui-color-blue-base-90: rgba(102, 125, 255, 0.9);
+
+      --wui-color-success-glass-001: rgba(38, 217, 98, 0.01);
+      --wui-color-success-glass-002: rgba(38, 217, 98, 0.02);
+      --wui-color-success-glass-005: rgba(38, 217, 98, 0.05);
+      --wui-color-success-glass-010: rgba(38, 217, 98, 0.1);
+      --wui-color-success-glass-015: rgba(38, 217, 98, 0.15);
+      --wui-color-success-glass-020: rgba(38, 217, 98, 0.2);
+      --wui-color-success-glass-025: rgba(38, 217, 98, 0.25);
+      --wui-color-success-glass-030: rgba(38, 217, 98, 0.3);
+      --wui-color-success-glass-060: rgba(38, 217, 98, 0.6);
+      --wui-color-success-glass-080: rgba(38, 217, 98, 0.8);
+
+      --wui-color-success-glass-reown-020: rgba(48, 164, 107, 0.2);
+
+      --wui-color-warning-glass-reown-020: rgba(243, 161, 63, 0.2);
+
+      --wui-color-error-glass-001: rgba(242, 90, 103, 0.01);
+      --wui-color-error-glass-002: rgba(242, 90, 103, 0.02);
+      --wui-color-error-glass-005: rgba(242, 90, 103, 0.05);
+      --wui-color-error-glass-010: rgba(242, 90, 103, 0.1);
+      --wui-color-error-glass-015: rgba(242, 90, 103, 0.15);
+      --wui-color-error-glass-020: rgba(242, 90, 103, 0.2);
+      --wui-color-error-glass-025: rgba(242, 90, 103, 0.25);
+      --wui-color-error-glass-030: rgba(242, 90, 103, 0.3);
+      --wui-color-error-glass-060: rgba(242, 90, 103, 0.6);
+      --wui-color-error-glass-080: rgba(242, 90, 103, 0.8);
+
+      --wui-color-error-glass-reown-020: rgba(223, 74, 52, 0.2);
+
+      --wui-color-gray-glass-001: rgba(255, 255, 255, 0.01);
+      --wui-color-gray-glass-002: rgba(255, 255, 255, 0.02);
+      --wui-color-gray-glass-005: rgba(255, 255, 255, 0.05);
+      --wui-color-gray-glass-010: rgba(255, 255, 255, 0.1);
+      --wui-color-gray-glass-015: rgba(255, 255, 255, 0.15);
+      --wui-color-gray-glass-020: rgba(255, 255, 255, 0.2);
+      --wui-color-gray-glass-025: rgba(255, 255, 255, 0.25);
+      --wui-color-gray-glass-030: rgba(255, 255, 255, 0.3);
+      --wui-color-gray-glass-060: rgba(255, 255, 255, 0.6);
+      --wui-color-gray-glass-080: rgba(255, 255, 255, 0.8);
+      --wui-color-gray-glass-090: rgba(255, 255, 255, 0.9);
+
+      --wui-color-dark-glass-100: rgba(42, 42, 42, 1);
+
+      --wui-icon-box-bg-error-base-100: #3c2426;
+      --wui-icon-box-bg-blue-base-100: #20303f;
+      --wui-icon-box-bg-success-base-100: #1f3a28;
+      --wui-icon-box-bg-inverse-base-100: #243240;
+
+      --wui-all-wallets-bg-100: #222b35;
+
+      --wui-avatar-border-base: #252525;
+
+      --wui-thumbnail-border-base: #252525;
+
+      --wui-wallet-button-bg-base: var(--wui-color-bg-125);
+
+      --w3m-card-embedded-shadow-color: rgb(17 17 18 / 25%);
+    }
+  </style><cs-native-frame-holder hidden=""
+    data-scrapbook-shadowdom="&lt;iframe id=&quot;cs-native-frame&quot; title=&quot;Intentionally blank&quot; hidden=&quot;&quot; sandbox=&quot;allow-same-origin&quot; src=&quot;index_1.html&quot;&gt;&lt;/iframe&gt;"
+    data-scrapbook-shadowdom-mode="closed"></cs-native-frame-holder>
+  <script
+    data-scrapbook-elem="custom-elements-loader">(function (names) { if (!customElements) { return; } for (const name of names) { customElements.define(name, class CustomElement extends HTMLElement { }); } })(["cs-native-frame-holder", "w3m-modal"])</script>
+</head>
+
+<body style="">
+  <div id="root">
+    <div class="flex h-dvh w-dvw flex-col">
+      <div class="sticky top-0 z-50 flex justify-between border-b-[0.5px] border-neutral-100
+          bg-white p-3">
+        <div class="flex items-center gap-2">
+
+
+
+          <p class="text-base text-neutral-600">Welcome</p>
+        </div>
+        <div class="flex items-center gap-1">
+          <a href="wallet.html">
+            <button class="flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-md border
+              border-neutral-100 bg-white px-2" type="button"><img width="16" height="16" src="sparkles.svg">
+              <p class="bg-gradient-to-b from-[#085CFC] to-[#C9D6E4] bg-clip-text text-xs leading-7
+                text-transparent">Earn</p>
+            </button></a>
+
+          <a href="wallet.html">
+            <button type="button" class="flex h-7 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg
+          bg-gradient-to-br from-[#0047FFBF] to-[#00BCD480] px-2 text-xs text-white md:h-8
+          md:gap-2 md:px-3 md:text-neutral-100"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z">
+                </path>
+              </svg><span class="block text-xs md:font-semibold">Connect</span></button></a>
+
+          <!-- <button type="button"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="radix-_r_35_" data-state="closed"
+            data-slot="popover-trigger">
+            <div class="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center gap-1
+                rounded-md border border-neutral-100 bg-white"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                height="16" fill="currentColor" viewBox="0 0 256 256" class="text-neutral-500">
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z">
+                </path>
+              </svg></div>
+          </button> -->
+
+        </div>
+      </div>
+      <main class="h-full w-full overflow-hidden overflow-y-auto bg-neutral-50">
+        <div class="px-3 md:px-0 flex flex-col lg:flex-row lg:gap-6 my-6">
+          <div class="flex-1 flex flex-col gap-6">
+            <div class="flex flex-col gap-6 h-[239px]">
+              <div class="relative flex h-full flex-1 items-center rounded-3xl border border-neutral-100
+        bg-[url(&quot;/assets/images/banner.webp&quot;)] bg-cover bg-center py-6 pl-5 md:py-0
+        md:pr-0 md:pl-15">
+                <div class="z-10">
+                  <div class="pr-25">
+                    <h4 class="text-[26px] leading-8 font-bold text-white md:text-[32px] md:leading-10">Welcome to MEY
+                      Network</h4>
+                    <p class="mt-1 text-xs leading-[150%] font-semibold tracking-[1px] text-white uppercase">Experience
+                      secure staking, unlock maximum airdrops & rewards</p>
+                  </div>
+
+                  <div class="mt-6 flex gap-3">
+                    <a href="wallet.html">
+                      <button data-slot="button"
+                        class="inline-flex justify-center items-center gap-1 rounded-full font-semibold transition-all disabled:pointer-events-none cursor-pointer bg-primary-400 text-white hover:bg-primary-500 disabled:bg-neutral-100 disabled:text-neutral-400 h-9 text-sm w-fit p-5">Connect
+                        wallet</button></a>
+
+                    <a href="wallet.html">
+                      <button data-slot="button"
+                        class="inline-flex justify-center items-center gap-1 rounded-full font-semibold transition-all disabled:pointer-events-none cursor-pointer border border-primary-300 hover:bg-primary-200 disabled:bg-neutral-200 disabled:text-neutral-400 h-9 text-sm w-fit bg-white p-5 text-[#0047FF]">🔥Claim
+                        MEY Airdrops</button> </a>
+                  </div>
+
+
+
+
+                </div><img class="absolute -top-3 right-0 bottom-0 w-[146px] xl:top-auto xl:block xl:w-auto"
+                  src="network-icon.webp">
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-6">
+            <div class="w-full">
+              <div class="hidden lg:block">
+                <div class="mx-auto flex h-[237px] w-[269px] items-center justify-between rounded-3xl border
+            border-neutral-100
+            bg-[linear-gradient(45deg,rgba(57,125,255,1)_0%,rgba(10,27,81,1)_100%)] p-3
+            shadow-[0px_4px_6.1px_0px_rgba(11,37,103,0.02)]" style="backdrop-filter: blur(4px); border-width: 0.3px;">
+                  <div class="flex flex-col items-center justify-center">
+                    <h3 class="text-center text-2xl leading-[1.19] font-normal tracking-[-0.01em]
+                text-[#E8EEFC]">Audit &amp; Compliance</h3>
+                    <div class="flex h-[80px] w-[246px] items-center justify-center"><img alt="Audit &amp; Compliance"
+                        class="h-full w-full object-fill" src="audit.svg"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="relative -top-[20px] block lg:hidden">
+                <div class="flex h-[48px] w-full flex-row items-center justify-between gap-1 rounded-xl
+            border border-neutral-100
+            bg-[linear-gradient(45deg,rgba(57,125,255,1)_0%,rgba(10,27,81,1)_100%)] px-3
+            py-2 shadow-[0px_4px_6.1px_0px_rgba(11,37,103,0.02)]"
+                  style="backdrop-filter: blur(4px); border-width: 0.3px;">
+                  <h3 class="text-sm leading-[1.19] font-normal tracking-[-0.01em] text-[#E8EEFC]">Audit &amp;
+                    Compliance</h3>
+                  <div class="flex h-[32px] w-[123px] items-center justify-center"><img alt="Audit &amp; Compliance"
+                      class="h-full w-full object-fill" src="audit.svg"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="px-3 md:px-0 flex flex-col lg:flex-row gap-6 my-6">
+          <div class="flex flex-col gap-6 flex-1">
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+              <div>
+                <div class="flex h-full flex-col justify-between gap-11 rounded-3xl border
+        border-neutral-100
+        bg-[linear-gradient(135deg,rgba(0,71,255,0.75)_0%,rgba(0,188,212,0.5)_100%)] p-4
+        px-3" style="backdrop-filter: blur(4px); border-width: 0.3px; box-shadow: rgba(11, 37, 103, 0.02) 0px 4px 6.1px 0px;">
+                  <div class="flex w-full items-center justify-start md:justify-between">
+                    <div class="flex items-center gap-2">
+                      <div class="bg-primary-50 flex h-8 w-8 flex-shrink-0 items-center justify-center
+              rounded-full"><img width="20" height="20" class="h-5 w-5" src="coins.svg"></div>
+                      <h3 class="text-[13px] leading-[1.43] font-semibold text-[#E8EEFC] md:text-sm">MEY PRICE</h3>
+                    </div>
+                    <div class="rounded-3xl flex items-center gap-1 px-2 py-1 bg-[#ECFDF5] hidden md:flex"><img
+                        width="18" height="18" class="h-[18px] w-[18px]" src="arrow-up-right.svg"><span
+                        class="font-bold text-sm leading-[1.43] text-[#059669]">+0.49%</span></div>
+                  </div>
+                  <div class="flex w-full flex-col gap-2">
+                    <h3 class="text-[20px] leading-6 font-semibold text-white md:text-[40px] md:leading-12">$0.0496</h3>
+                    <div class="rounded-3xl flex items-center gap-1 px-2 py-1 bg-[#ECFDF5] w-fit md:hidden"><img
+                        width="18" height="18" class="h-[18px] w-[18px]" src="arrow-up-right.svg"><span
+                        class="font-bold text-sm leading-[1.43] text-[#059669]">+0.49%</span></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="bg-white rounded-3xl p-4 px-3 backdrop-blur-sm
+        shadow-[0px_4px_6.1px_0px_#0B256705] flex flex-col gap-11 h-full justify-between">
+                  <div class="flex md:flex-row flex-col md:items-center items-start gap-2.5">
+                    <div class="flex items-center justify-center bg-primary-50 w-8 h-8 rounded-full flex-shrink-0"><img
+                        src="coins.svg"></div>
+                    <p class="text-neutral-400 md:text-sm text-[13px] font-semibold leading-5 uppercase">TOTAL SUPPLY
+                    </p>
+                  </div>
+                  <div>
+                    <h3
+                      class="font-semibold md:text-[40px] text-[20px] md:leading-12 leading-6 text-neutral-900 uppercase">
+                      2,300,000,000</h3>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="bg-white rounded-3xl p-4 px-3 backdrop-blur-sm
+        shadow-[0px_4px_6.1px_0px_#0B256705] flex flex-col gap-11 h-full">
+                  <div class="flex md:flex-row flex-col md:items-center items-start gap-2.5">
+                    <div class="flex items-center justify-center bg-primary-50 w-8 h-8 rounded-full flex-shrink-0"><img
+                        src="baseballCap.svg"></div>
+                    <p class="text-neutral-400 md:text-sm text-[13px] font-semibold leading-5 uppercase">MARKET CAP</p>
+                  </div>
+                  <div>
+                    <h3
+                      class="font-semibold md:text-[40px] text-[20px] md:leading-12 leading-6 text-neutral-900 uppercase">
+                      $114,084,757</h3>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="bg-white rounded-3xl p-4 px-3 backdrop-blur-sm
+        shadow-[0px_4px_6.1px_0px_#0B256705] flex flex-col gap-11 h-full">
+                  <div class="flex md:flex-row flex-col md:items-center items-start gap-2.5">
+                    <div class="flex items-center justify-center bg-primary-50 w-8 h-8 rounded-full flex-shrink-0"><img
+                        src="coins.svg"></div>
+                    <p class="text-neutral-400 md:text-sm text-[13px] font-semibold leading-5 uppercase">TOTAL HOLDERS
+                    </p>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold md:text-[40px] text-[20px] md:leading-12 leading-6 text-neutral-900">13,811
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="bg-white rounded-3xl p-4 px-3 backdrop-blur-sm
+        shadow-[0px_4px_6.1px_0px_#0B256705] flex flex-col gap-11 h-full">
+                  <div class="flex md:flex-row flex-col md:items-center items-start gap-2.5">
+                    <div class="flex items-center justify-center bg-primary-50 w-8 h-8 rounded-full flex-shrink-0"><img
+                        src="handcoins.svg"></div>
+                    <p class="text-neutral-400 md:text-sm text-[13px] font-semibold leading-5 uppercase">Circulating
+                      supply</p>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold md:text-[40px] text-[20px] md:leading-12 leading-6 text-neutral-900">284.3M
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="bg-white rounded-3xl p-4 px-3 backdrop-blur-sm
+        shadow-[0px_4px_6.1px_0px_#0B256705] flex flex-col gap-11 h-full justify-between">
+                  <div class="flex md:flex-row flex-col md:items-center items-start gap-2.5">
+                    <div class="flex items-center justify-center bg-primary-50 w-8 h-8 rounded-full flex-shrink-0"><img
+                        src="coins.svg"></div>
+                    <p class="text-neutral-400 md:text-sm text-[13px] font-semibold leading-5 uppercase">Total Txs</p>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold md:text-[40px] text-[20px] md:leading-12 leading-6 text-neutral-900">
+                      1,970,879</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="my-6 flex flex-col gap-6 px-3 md:px-0">
+          <div class="flex justify-center lg:flex-col lg:justify-start lg:gap-6">
+            <div class="text-center lg:text-left">
+              <h5 class="text-2xl leading-[1.33] font-bold tracking-[-0.01em] text-neutral-800">How to stake?</h5>
+              <p class="text-base leading-[1.19] font-bold text-[#2B79F7] uppercase">Step by step</p>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="swiper swiper-initialized swiper-horizontal swiper-ios swiper-css-mode stake-swiper !pb-14"
+              style="--swiper-navigation-color: #2B79F7; --swiper-pagination-color: #2B79F7; --swiper-navigation-size: 24px;">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide swiper-slide-active" style="width: 378px;">
+                  <div class="mx-4 flex min-h-[300px] flex-col items-center gap-6 rounded-3xl bg-white p-6">
+                    <div class="relative flex items-center justify-center">
+                      <div class="relative"><img alt="Connect wallet" class="h-[80px] w-[80px]" src="wallet-x.png">
+                      </div>
+                    </div>
+                    <div class="relative flex flex-col items-center justify-center">
+                      <div class="relative">
+                        <div class="relative z-10 flex items-center justify-center"><span class="bg-gradient-to-r from-[#2B79F7] to-[#194791] bg-clip-text text-[32px]
+                        leading-[1.19] font-bold text-transparent">01</span></div>
+                      </div><img alt="line" class="h-[1px] w-[174px]" src="line.svg">
+                    </div>
+                    <h3 class="text-center text-base leading-[1.5] font-medium text-neutral-800">Connect wallet</h3>
+                    <p class="max-w-[200px] text-center text-xs leading-[1.67] font-normal text-neutral-500">Connect
+                      your wallet to start staking.</p>
+                  </div>
+                </div>
+                <div class="swiper-slide swiper-slide-next" style="width: 378px;">
+                  <div class="mx-4 flex min-h-[300px] flex-col items-center gap-6 rounded-3xl bg-white p-6">
+                    <div class="relative flex items-center justify-center">
+                      <div class="relative"><img alt="Choose Stake Pool" class="h-[80px] w-[80px]"
+                          src="home-stake-pool.svg"></div>
+                    </div>
+                    <div class="relative flex flex-col items-center justify-center">
+                      <div class="relative">
+                        <div class="relative z-10 flex items-center justify-center"><span class="bg-gradient-to-r from-[#2B79F7] to-[#194791] bg-clip-text text-[32px]
+                        leading-[1.19] font-bold text-transparent">02</span></div>
+                      </div><img alt="line" class="h-[1px] w-[174px]" src="line.svg">
+                    </div>
+                    <h3 class="text-center text-base leading-[1.5] font-medium text-neutral-800">Choose Stake Pool</h3>
+                    <p class="max-w-[200px] text-center text-xs leading-[1.67] font-normal text-neutral-500">Choose a
+                      stake pool that offers your preferred APY.</p>
+                  </div>
+                </div>
+                <div class="swiper-slide" style="width: 378px;">
+                  <div class="mx-4 flex min-h-[300px] flex-col items-center gap-6 rounded-3xl bg-white p-6">
+                    <div class="relative flex items-center justify-center">
+                      <div class="relative"><img alt="Input Stake Amount" class="h-[80px] w-[80px]"
+                          src="home-stake-amount.svg"></div>
+                    </div>
+                    <div class="relative flex flex-col items-center justify-center">
+                      <div class="relative">
+                        <div class="relative z-10 flex items-center justify-center"><span class="bg-gradient-to-r from-[#2B79F7] to-[#194791] bg-clip-text text-[32px]
+                        leading-[1.19] font-bold text-transparent">03</span></div>
+                      </div><img alt="line" class="h-[1px] w-[174px]" src="line.svg">
+                    </div>
+                    <h3 class="text-center text-base leading-[1.5] font-medium text-neutral-800">Input Stake Amount</h3>
+                    <p class="max-w-[200px] text-center text-xs leading-[1.67] font-normal text-neutral-500">Enter the
+                      amount of Mey token you want to stake.</p>
+                  </div>
+                </div>
+                <div class="swiper-slide" style="width: 378px;">
+                  <div class="mx-4 flex min-h-[300px] flex-col items-center gap-6 rounded-3xl bg-white p-6">
+                    <div class="relative flex items-center justify-center">
+                      <div class="relative"><img alt="Earn Rewards For Staking" class="h-[80px] w-[80px]"
+                          src="home-earn-rewards.svg"></div>
+                    </div>
+                    <div class="relative flex flex-col items-center justify-center">
+                      <div class="relative">
+                        <div class="relative z-10 flex items-center justify-center"><span class="bg-gradient-to-r from-[#2B79F7] to-[#194791] bg-clip-text text-[32px]
+                        leading-[1.19] font-bold text-transparent">04</span></div>
+                      </div><img alt="line" class="h-[1px] w-[174px]" src="line.svg">
+                    </div>
+                    <h3 class="text-center text-base leading-[1.5] font-medium text-neutral-800">Earn Rewards For
+                      Staking</h3>
+                    <p class="max-w-[200px] text-center text-xs leading-[1.67] font-normal text-neutral-500">Receive
+                      your rewards.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-button-prev swiper-button-disabled"></div>
+              <div class="swiper-button-next"></div>
+              <div
+                class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal">
+                <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span><span
+                  class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet"></span><span
+                  class="swiper-pagination-bullet"></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center">
+            <a href="wallet.html">
+              <button data-slot="button"
+                class="inline-flex justify-center items-center gap-1 rounded-full font-semibold transition-all disabled:pointer-events-none cursor-pointer bg-primary-400 text-white hover:bg-primary-500 disabled:bg-neutral-100 disabled:text-neutral-400 px-4 text-sm h-[50px] w-[119px]">Stake
+                now</button></a>
+          </div>
+        </div>
+      </main>
+    </div>
+    <section class="Toastify" aria-live="polite" aria-atomic="false" aria-relevant="additions text"
+      aria-label="Notifications Alt+T"></section>
+  </div>
+
+
+
+  <w3m-modal style="--local-border-bottom-mobile-radius: 0px;" class="" data-scrapbook-adoptedstylesheets="0"
+    data-scrapbook-shadowdom="&lt;!----&gt;"></w3m-modal>
+  <script
+    data-scrapbook-elem="basic-loader">(function () { var k1 = "data-scrapbook-shadowdom", k2 = "data-scrapbook-canvas", k3 = "data-scrapbook-input-indeterminate", k4 = "data-scrapbook-input-checked", k5 = "data-scrapbook-option-selected", k6 = "data-scrapbook-input-value", k7 = "data-scrapbook-textarea-value", k8 = "data-scrapbook-adoptedstylesheets", k9 = /^data-scrapbook-adoptedstylesheet-(\d+)$/, k10 = "data-scrapbook-shadowdom-mode", k11 = "data-scrapbook-shadowdom-clonable", k12 = "data-scrapbook-shadowdom-delegates-focus", k13 = "data-scrapbook-shadowdom-serializable", k14 = "data-scrapbook-shadowdom-slot-assignment", k15 = "data-scrapbook-slot-assigned", k16 = "data-scrapbook-slot-index", k17 = /^scrapbook-slot-index=(\d+)$/, k18 = '/scrapbook-slot-index', d = document, r = d.documentElement, $s = !!r.attachShadow, $as = !!d.adoptedStyleSheets, $c = !!window.HTMLCanvasElement, $sa = !!d.createElement('slot').assign, sle = [], sls = [], slt = function (r) { if ($sa) { var E = r.childNodes, i, e, s, m; for (i = 0; i < E.length; i++) { e = E[i]; if (e.nodeType === 8) { s = e.nodeValue; if (m = s.match(k17)) { s = e.nextSibling; if (s.nodeType === 3) { sls[m[1]] = s; } r.removeChild(e); i--; } else if (s === k18) { r.removeChild(e); i--; } } } } }, sl = function () { var i = sle.length, j, d, e; while (i--) { d = sle[i]; e = d.elem; d = d.value.split(','); j = d.length; while (j--) { d[j] = sls[parseInt(d[j], 10)]; } try { try { e.assign.apply(e, d); } catch (ex) { if (ex.message.includes('must have a callable @@iterator')) { e.assign(d); } else { throw ex; } } } catch (ex) { console.error(ex); } } }, asl = (function (r) { var l = [], E, i, e, m, c, j; if ($as) { E = r.attributes; i = E.length; while (i--) { e = E[i]; if (!(m = e.nodeName.match(k9))) { continue; } c = l[m[1]] = new CSSStyleSheet(); r.removeAttribute(m[0]); m = e.nodeValue.split('\n\n'); j = m.length; while (j--) { try { m[j] && c.insertRule(m[j]); } catch (ex) { console.error(ex); } } } } return l; })(r), as = function (d, e) { var l, i, I; if ($as && (l = e.getAttribute(k8)) !== null) { l = l.split(',').map(i => asl[i]); d.adoptedStyleSheets = d.adoptedStyleSheets.concat(l); e.removeAttribute(k8); } }, fn = function (r) { var E = r.querySelectorAll ? r.querySelectorAll("*") : r.getElementsByTagName("*"), i = E.length, e, d, s, m; while (i--) { e = E[i]; s = e.shadowRoot; if ($s && (d = e.getAttribute(k1))) { if (!s) { try { s = e.attachShadow({ mode: (m = e.getAttribute(k10)) !== null ? m : 'open', clonable: e.hasAttribute(k11), delegatesFocus: e.hasAttribute(k12), serializable: e.hasAttribute(k13), slotAssignment: (m = e.getAttribute(k14)) !== null ? m : void 0, }); s.innerHTML = d; } catch (ex) { console.error(ex); } } e.removeAttribute(k1); e.removeAttribute(k10); e.removeAttribute(k11); e.removeAttribute(k12); e.removeAttribute(k13); e.removeAttribute(k14); } if ($c && (d = e.getAttribute(k2)) !== null) { (function () { var c = e, g = new Image(); g.onload = function () { c.getContext('2d').drawImage(g, 0, 0); }; g.src = d; })(); e.removeAttribute(k2); } if ((d = e.getAttribute(k3)) !== null) { e.indeterminate = true; e.removeAttribute(k3); } if ((d = e.getAttribute(k4)) !== null) { e.checked = d === 'true'; e.removeAttribute(k4); } if ((d = e.getAttribute(k5)) !== null) { e.selected = d === 'true'; e.removeAttribute(k5); } if ((d = e.getAttribute(k6)) !== null) { e.value = d; e.removeAttribute(k6); } if ((d = e.getAttribute(k7)) !== null) { e.value = d; e.removeAttribute(k7); } if ($sa && (d = e.getAttribute(k15)) !== null) { sle.push({ elem: e, value: d }); e.removeAttribute(k15); } if ($sa && (d = e.getAttribute(k16)) !== null) { sls[d] = e; e.removeAttribute(k16); } if (s) { slt(e); as(s, e); fn(s); } } }; as(d, r); fn(d); sl(); })()</script>
+</body>
+
+</html>
